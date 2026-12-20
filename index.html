@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JARVIS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>J.A.R.V.I.S.</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><div><b>J.A.R.V.I.S.</b><small>PERSONAL SYSTEM</small></div></div>
+      <div class="status"><i></i> SYSTEM ONLINE</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">PERSONAL AI INTERFACE <span>•</span> VERSION 0.1</div>
+        <h1>God aften<span>.</span></h1>
+        <p class="muted">Hvad skal vi have styr på?</p>
+        <div class="core-wrap">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="core"><div class="core-inner"><span>J</span></div></div>
+          <div class="core-label">JARVIS CORE <small>READY FOR INPUT</small></div>
+        </div>
+        <div class="voice-row">
+          <button class="mic" id="mic" aria-label="Start stemmestyring"><span>🎙</span></button>
+          <div class="voice-copy"><b id="voiceTitle">Tryk for at tale</b><small id="voiceStatus">Eller skriv en besked nedenfor</small></div>
+          <span class="pulse-dot"></span>
+        </div>
+      </section>
+
+      <section class="chat panel">
+        <div class="section-head"><div><span class="eyebrow">COMMUNICATION</span><h2>Samtale</h2></div><span class="live-tag">LOCAL MODE</span></div>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="msg assistant"><span class="msg-label">JARVIS</span>Systemet er klar. Jeg kan hjælpe med noter, opgaver og enkle kommandoer. Prøv f.eks. “Tilføj opgave: ring til Peter”.</div>
+        </div>
+        <form id="chatForm" class="composer">
+          <input id="chatInput" autocomplete="off" placeholder="Skriv til JARVIS..." aria-label="Besked til JARVIS">
+          <button type="submit" aria-label="Send besked">➤</button>
+        </form>
+      </section>
+
+      <section class="panel tasks">
+        <div class="section-head"><div><span class="eyebrow">PERSONAL ORGANIZER</span><h2>Opgaver</h2></div><span class="count" id="taskCount">0 AKTIVE</span></div>
+        <form id="taskForm" class="task-entry"><input id="taskInput" placeholder="Ny opgave..." aria-label="Ny opgave"><button type="submit">＋</button></form>
+        <ul id="taskList" class="task-list"><li class="empty">Ingen opgaver endnu.</li></ul>
+      </section>
+
+      <section class="modules">
+        <div class="section-head"><div><span class="eyebrow">SYSTEM MODULES</span><h2>Kontrolcenter</h2></div></div>
+        <div class="module-grid">
+          <button class="module" data-prompt="Giv mig et overblik over mine opgaver."><span>▤</span><b>Opgaver</b><small>Huskeliste</small></button>
+          <button class="module" data-prompt="Hjælp mig med at planlægge min dag."><span>◷</span><b>Dagsplan</b><small>Planlægning</small></button>
+          <button class="module" data-prompt="Hjælp mig med et arbejdsprojekt."><span>⌘</span><b>Projekter</b><small>Arbejde</small></button>
+          <button class="module" data-prompt="Lav en note: "><span>✎</span><b>Noter</b><small>Hurtig idé</small></button>
+        </div>
+      </section>
+      <footer>J.A.R.V.I.S. <span>•</span> GRATIS GRUNDPLATFORM <span>•</span> DATA GEMMES PÅ DENNE ENHED</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
