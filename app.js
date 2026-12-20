@@ -8,12 +8,33 @@ const chatHistory = [
   }
 ];
 
-function say(text) {
-  addMessage('assistant', text);
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-  }
+async function say(text) {
+    addMessage('assistant', text);
+
+    try {
+        const response = await fetch('http://localhost:5055/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ text: text })
+        });
+
+        if (!response.ok) {
+            throw new Error('Piper kunne ikke svare');
+        }
+
+        const audioBlob = await response.blob();
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audio = new Audio(audioUrl);
+
+        audio.onended = () => URL.revokeObjectURL(audioUrl);
+        await audio.play();
+
+    } catch (error) {
+        console.error('JARVIS stemmefejl:', error);
+        console.log('Kunne ikke forbinde til Piper.');
+    }
 }
 
 function addMessage(who, text) {
