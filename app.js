@@ -168,7 +168,7 @@ async function respond(raw) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'qwen2.5:3b',
+        model: qwen2.5:1.5b
         messages: chatHistory,
         stream: false
       })
